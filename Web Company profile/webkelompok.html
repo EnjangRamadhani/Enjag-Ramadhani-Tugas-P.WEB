@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koleksi Parfum Premium</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #fff0f5;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff758c, #ff7eb3);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      padding: 10px 60px;
+      background: rgba(255, 117, 140, 0.95);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: white;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Sidebar Styles - IMPROVED PRODUCTS, CART & CONTACT SECTIONS */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 80px;
+      background: linear-gradient(180deg, #ff758c, #ff7eb3);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.expanded {
+      width: 300px;
+    }
+
+    .sidebar-toggle {
+      display: flex;
+      justify-content: flex-end;
+      padding: 25px 20px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      height: 80px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      padding: 16px 25px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      margin: 4px 15px;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+    }
+
+    .sidebar-item.active {
+      background: rgba(255, 255, 255, 0.25);
+      border-right: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-icon {
+      font-size: 20px;
+      margin-right: 20px;
+      min-width: 25px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+    }
+
+    .sidebar-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .sidebar.expanded .sidebar-text {
+      opacity: 1;
+    }
+
+    /* PERBAIKAN: Section Produk Parfum di Sidebar */
+    .sidebar-products {
+      margin: 15px 0;
+      padding: 0 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 15px;
+    }
+
+    .sidebar-products h3 {
+      color: white;
+      font-size: 14px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar.expanded .sidebar-products h3 {
+      opacity: 1;
+    }
+
+    .product-quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-link {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    .product-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(3px);
+    }
+
+    .product-link i {
+      margin-right: 12px;
+      font-size: 14px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .product-link span {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 13px;
+    }
+
+    .sidebar.expanded .product-link span {
+      opacity: 1;
+    }
+
+    /* PERBAIKAN: Quick Actions yang lebih terorganisir */
+    .quick-actions {
+      margin-top: auto;
+      padding: 20px 15px;
+      flex-shrink: 0;
+    }
+
+    .quick-actions h3 {
+      color: white;
+      font-size: 14px;
+      margin-bottom: 15px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar.expanded .quick-actions h3 {
+      opacity: 1;
+    }
+
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .quick-action-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(3px);
+    }
+
+    .quick-action-btn i {
+      margin-right: 12px;
+      min-width: 18px;
+      text-align: center;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-action-btn span {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 13px;
+    }
+
+    .sidebar.expanded .quick-action-btn span {
+      opacity: 1;
+    }
+
+    /* Cart Badge Styles */
+    .cart-badge {
+      background: #ff4757;
+      color: white;
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar.expanded .cart-badge {
+      opacity: 1;
+    }
+
+    section {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeOut 1.2s ease forwards;
+      padding: 80px 20px 20px;
+      margin-left: 80px;
+      transition: margin-left 0.3s ease;
+    }
+
+    section.expanded {
+      margin-left: 300px;
+    }
+
+    section.active {
+      opacity: 1;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1544468266-6a8948001c78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffe259, #ffa751);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn-primary, .btn-secondary {
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.4s;
+      margin: 5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff5f6d, #ffc371);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.08);
+      background: linear-gradient(45deg, #ffc371, #ff5f6d);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #ff5f6d;
+      border: 2px solid #ff5f6d;
+    }
+
+    .btn-secondary:hover {
+      background: #ff5f6d;
+      color: white;
+    }
+
+    .produk-section, .contact-section {
+      background: linear-gradient(135deg, #fff, #ffe0f7);
+      text-align: center;
+    }
+
+    .produk-section h2, .contact-section h2 {
+      font-size: 38px;
+      color: #ff5f6d;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 8px rgba(255, 95, 109, 0.4);
+    }
+
+    .produk-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+    }
+
+    .produk-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      padding: 20px;
+      width: 250px;
+      transition: 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .produk-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(255, 95, 109, 0.4);
+    }
+
+    .produk-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .produk-card h3 {
+      color: #ff5f6d;
+      margin-bottom: 10px;
+    }
+
+    .produk-card p {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .produk-price {
+      font-weight: bold;
+      color: #ff5f6d;
+      margin: 10px 0;
+    }
+
+    .rating {
+      color: #ffc107;
+      margin-bottom: 10px;
+    }
+
+    .contact-section form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-section input, .contact-section textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .contact-section button {
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff5f6d;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-section button:hover {
+      background: #ffd6e0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+      margin-left: 80px;
+      transition: margin-left 0.3s ease;
+    }
+
+    footer.expanded {
+      margin-left: 300px;
+    }
+
+    .social-icons {
+      margin: 15px 0;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff7eb3;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff5f6d;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+    }
+
+    .back-to-top:hover {
+      background: #ff7eb3;
+      transform: translateY(-5px);
+    }
+
+    .cart-icon {
+      position: relative;
+      margin-left: 20px;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff5f6d;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #ff5f6d;
+    }
+
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.5s ease;
+    }
+
+    .notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .testimonial-section {
+      background: linear-gradient(135deg, #ffe0f7, #fff);
+      text-align: center;
+    }
+
+    .testimonial-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 25px;
+      width: 300px;
+      transition: 0.3s;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(255, 95, 109, 0.2);
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      color: #ff5f6d;
+    }
+
+    .newsletter {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .newsletter h3 {
+      margin-bottom: 15px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      padding: 12px;
+      border-radius: 30px 0 0 30px;
+      border: none;
+      width: 70%;
+      font-size: 16px;
+    }
+
+    .newsletter-form button {
+      padding: 12px 25px;
+      border-radius: 0 30px 30px 0;
+      border: none;
+      background: #ff5f6d;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background: #ff3b5c;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      header {
+        padding: 15px 30px;
+      }
+      
+      .hero h2 {
+        font-size: 42px;
+      }
+      
+      .produk-card {
+        width: 220px;
+      }
+      
+      section {
+        margin-left: 80px;
+      }
+      
+      section.expanded {
+        margin-left: 80px;
+      }
+      
+      footer {
+        margin-left: 80px;
+      }
+      
+      footer.expanded {
+        margin-left: 80px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      nav {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: rgba(255, 117, 140, 0.95);
+        width: 70%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.5s;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav a {
+        margin: 15px 0;
+        font-size: 18px;
+      }
+      
+      .hero h2 {
+        font-size: 36px;
+      }
+      
+      .produk-card {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .newsletter-form input, .newsletter-form button {
+        width: 100%;
+        border-radius: 30px;
+      }
+      
+      .sidebar {
+        width: 70px;
+      }
+      
+      .sidebar.expanded {
+        width: 70px;
+      }
+      
+      .sidebar-text, .sidebar-products h3, .product-link span, 
+      .quick-actions h3, .quick-action-btn span, .cart-badge {
+        display: none;
+      }
+      
+      .sidebar-item {
+        padding: 14px 20px;
+        margin: 3px 10px;
+        justify-content: center;
+      }
+      
+      .sidebar-icon {
+        margin-right: 0;
+      }
+      
+      .sidebar-products, .quick-actions {
+        padding: 10px;
+      }
+      
+      section {
+        margin-left: 70px;
+      }
+      
+      footer {
+        margin-left: 70px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h2 {
+        font-size: 28px;
+      }
+      
+      .produk-section h2, .contact-section h2 {
+        font-size: 30px;
+      }
+      
+      section {
+        padding: 100px 15px 20px;
+      }
+      
+      .sidebar {
+        width: 60px;
+      }
+      
+      section {
+        margin-left: 60px;
+      }
+      
+      footer {
+        margin-left: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar dengan bagian Produk Parfum, Keranjang, dan Kontak yang diperbaiki -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-toggle" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </div>
+    
+    <div class="sidebar-content">
+      <div class="sidebar-nav">
+        <a href="#home" class="sidebar-item active" onclick="showSection('home')">
+          <div class="sidebar-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="sidebar-text">Beranda</div>
+        </a>
+        <a href="#produk" class="sidebar-item" onclick="showSection('produk')">
+          <div class="sidebar-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="sidebar-text">Produk</div>
+        </a>
+        <a href="#testimoni" class="sidebar-item" onclick="showSection('testimoni')">
+          <div class="sidebar-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="sidebar-text">Testimoni</div>
+        </a>
+        <a href="#kontak" class="sidebar-item" onclick="showSection('kontak')">
+          <div class="sidebar-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="sidebar-text">Kontak</div>
+        </a>
+      </div>
+      
+      <!-- PERBAIKAN: Section Produk Parfum di Sidebar -->
+      <div class="sidebar-products">
+        <h3>Produk Cepat</h3>
+        <div class="product-quick-links">
+          <a href="#produk" class="product-link" onclick="showSection('produk')">
+            <i class="fas fa-crown"></i>
+            <span>Parfum Premium</span>
+          </a>
+          <a href="#produk" class="product-link" onclick="showSection('produk')">
+            <i class="fas fa-mars"></i>
+            <span>Untuk Pria</span>
+          </a>
+          <a href="#produk" class="product-link" onclick="showSection('produk')">
+            <i class="fas fa-venus"></i>
+            <span>Untuk Wanita</span>
+          </a>
+          <a href="#produk" class="product-link" onclick="showSection('produk')">
+            <i class="fas fa-gift"></i>
+            <span>Paket Hadiah</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- PERBAIKAN: Quick Actions yang lebih terfokus -->
+      <div class="quick-actions">
+        <h3>Aksi Cepat</h3>
+        <button class="quick-action-btn" onclick="showSection('produk')">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Belanja Sekarang</span>
+        </button>
+        <button class="quick-action-btn" onclick="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Keranjang Saya</span>
+          <span class="cart-badge" id="sidebarCartCount">0</span>
+        </button>
+        <button class="quick-action-btn" onclick="showSection('kontak')">
+          <i class="fas fa-headset"></i>
+          <span>Butuh Bantuan?</span>
+        </button>
+        <button class="quick-action-btn" onclick="scrollToTop()">
+          <i class="fas fa-arrow-up"></i>
+          <span>Ke Atas</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header id="header">
+    <div class="logo-container">
+      <div class="logo">
+        <i class="fas fa-spray-can"></i>
+      </div>
+      <h1>C&F Parfum</h1>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav id="nav">
+      <a href="#home" onclick="showSection('home')">Home</a>
+      <a href="#produk" onclick="showSection('produk')">Produk</a>
+      <a href="#testimoni" onclick="showSection('testimoni')">Testimoni</a>
+      <a href="#kontak" onclick="showSection('kontak')">Hubungi Kami</a>
+      <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero active" id="home">
+    <div class="hero-content">
+      <h2>Koleksi Parfum Premium</h2>
+      <p>Temukan aroma mewah yang meningkatkan kepercayaan dirimu setiap saat.</p>
+      <button class="btn-primary" onclick="showSection('produk')">Belanja Sekarang</button>
+      <button class="btn-secondary" onclick="showSection('testimoni')">Lihat Testimoni</button>
+    </div>
+  </section>
+
+  <section class="produk-section" id="produk">
+    <h2>Produk Parfum Unggulan</h2>
+    <div class="produk-container">
+      <div class="produk-card">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Black Diamond">
+        <h3>Black Diamond</h3>
+        <p>Aroma elegan dengan sentuhan maskulin yang tahan lama.</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="produk-price">Rp 299.000</div>
+        <button class="btn-primary" onclick="addToCart('Black Diamond', 299000)">Pesan Sekarang</button>
+      </div>
+      <div class="produk-card">
+        <img src="https://images.unsplash.com/photo-1590736969955-71d8a6bd4c8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Kiss Me">
+        <h3>Kiss Me</h3>
+        <p>Wangi manis lembut cocok untuk suasana santai dan romantis.</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="far fa-star"></i>
+        </div>
+        <div class="produk-price">Rp 249.000</div>
+        <button class="btn-primary" onclick="addToCart('Kiss Me', 249000)">Pesan Sekarang</button>
+      </div>
+      <div class="produk-card">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Paris Bloom">
+        <h3>Paris Bloom</h3>
+        <p>Parfum feminin dengan aroma bunga Prancis yang menawan.</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="produk-price">Rp 329.000</div>
+        <button class="btn-primary" onclick="addToCart('Paris Bloom', 329000)">Pesan Sekarang</button>
+      </div>
+      <div class="produk-card">
+        <img src="https://images.unsplash.com/photo-1590736969955-71d8a6bd4c8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Royal Mist">
+        <h3>Royal Mist</h3>
+        <p>Kombinasi aroma citrus dan amber, menyegarkan sepanjang hari.</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="produk-price">Rp 279.000</div>
+        <button class="btn-primary" onclick="addToCart('Royal Mist', 279000)">Pesan Sekarang</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonial-section" id="testimoni">
+    <h2>Apa Kata Pelanggan Kami</h2>
+    <div class="testimonial-container">
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "Parfum Black Diamond benar-benar tahan lama. Wanginya tetap segar sepanjang hari. Sangat recommended!"
+        </div>
+        <div class="testimonial-author">- Ahmad R.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "Paris Bloom wanginya sangat elegan dan feminin. Banyak yang tanya parfum apa yang saya pakai."
+        </div>
+        <div class="testimonial-author">- Sari D.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "Pelayanan cepat dan parfumnya original. Kiss Me menjadi favorit saya untuk acara santai."
+        </div>
+        <div class="testimonial-author">- Rina M.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>Ingin memesan atau tanya tentang produk kami? Kirim pesan Anda di bawah ini:</p>
+    <form id="contactForm">
+      <input type="text" placeholder="Nama Lengkap" required>
+      <input type="email" placeholder="Email Anda" required>
+      <textarea rows="4" placeholder="Pesan atau permintaan khusus..."></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+    
+    <div class="newsletter">
+      <h3>Berlangganan Newsletter</h3>
+      <p>Dapatkan info promo dan produk terbaru langsung ke email Anda</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Masukkan email Anda" required>
+        <button type="submit">Berlangganan</button>
+      </form>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>&copy; 2025 C&F Parfum - Semua Hak Dilindungi.</p>
+  </footer>
+
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="toggleCart()">&times;</span>
+      <h2>Keranjang Belanja</h2>
+      <div id="cartItems">
+        <!-- Items will be added here dynamically -->
+      </div>
+      <div id="cartTotal" style="margin: 20px 0; font-weight: bold;"></div>
+      <button class="btn-primary" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <div class="notification" id="notification">
+    Produk berhasil ditambahkan ke keranjang!
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const header = document.getElementById('header');
+    const backToTopBtn = document.getElementById('backToTop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('nav');
+    const cartModal = document.getElementById('cartModal');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const notification = document.getElementById('notification');
+    const contactForm = document.getElementById('contactForm');
+    const newsletterForm = document.getElementById('newsletterForm');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarItems = document.querySelectorAll('.sidebar-item');
+    const sidebarCartCount = document.getElementById('sidebarCartCount');
+    const footer = document.getElementById('footer');
+
+    let cart = [];
+    let sidebarExpanded = false;
+
+    function showSection(id) {
+      sections.forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(id);
+      target.classList.add('active');
+      
+      // Update active state in sidebar
+      sidebarItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${id}`) {
+          item.classList.add('active');
+        }
+      });
+      
+      // Close mobile menu when a section is selected
+      if (window.innerWidth <= 768) {
+        nav.classList.remove('active');
+      }
+    }
+
+    // Toggle sidebar
+    function toggleSidebar() {
+      sidebarExpanded = !sidebarExpanded;
+      sidebar.classList.toggle('expanded');
+      
+      sections.forEach(section => {
+        section.classList.toggle('expanded');
+      });
+      
+      footer.classList.toggle('expanded');
+    }
+
+    // Scroll effect for header
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+        backToTopBtn.classList.add('show');
+      } else {
+        header.classList.remove('scrolled');
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    // Back to top functionality
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    backToTopBtn.addEventListener('click', scrollToTop);
+
+    // Mobile menu toggle
+    mobileMenuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Add to cart functionality
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+      
+      updateCart();
+      showNotification();
+    }
+
+    // Update cart display
+    function updateCart() {
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      sidebarCartCount.textContent = totalItems;
+      
+      if (cartItems) {
+        cartItems.innerHTML = '';
+        
+        if (cart.length === 0) {
+          cartItems.innerHTML = '<p>Keranjang belanja kosong</p>';
+          cartTotal.textContent = '';
+          return;
+        }
+        
+        let total = 0;
+        
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          
+          const cartItem = document.createElement('div');
+          cartItem.style.display = 'flex';
+          cartItem.style.justifyContent = 'space-between';
+          cartItem.style.alignItems = 'center';
+          cartItem.style.marginBottom = '10px';
+          cartItem.style.paddingBottom = '10px';
+          cartItem.style.borderBottom = '1px solid #eee';
+          
+          cartItem.innerHTML = `
+            <div>
+              <div style="font-weight: bold;">${item.name}</div>
+              <div>Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</div>
+            </div>
+            <div style="font-weight: bold;">Rp ${itemTotal.toLocaleString('id-ID')}</div>
+          `;
+          
+          cartItems.appendChild(cartItem);
+        });
+        
+        cartTotal.textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+      }
+    }
+
+    // Toggle cart modal
+    function toggleCart() {
+      updateCart();
+      cartModal.style.display = cartModal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // Show notification
+    function showNotification() {
+      notification.classList.add('show');
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Checkout function
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Keranjang belanja Anda kosong!');
+        return;
+      }
+      
+      alert('Terima kasih! Pesanan Anda sedang diproses. Kami akan menghubungi Anda untuk konfirmasi.');
+      cart = [];
+      updateCart();
+      toggleCart();
+    }
+
+    // Form submission handlers
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Terima kasih! Pesan Anda telah berhasil dikirim.');
+      this.reset();
+    });
+
+    newsletterForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Terima kasih! Anda telah berhasil berlangganan newsletter kami.');
+      this.reset();
+    });
+
+    // Initialize cart
+    updateCart();
+  </script>
+</body>
+</html>
